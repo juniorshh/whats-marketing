@@ -1,0 +1,98 @@
+{
+  "timestamp": "2025-09-12T18:09:35.248769",
+  "total_tests": 6,
+  "passed_tests": 6,
+  "success_rate": 100.0,
+  "duration": 0.0568695068359375,
+  "working_urls": {
+    "whatsflow": "http://localhost:8889",
+    "baileys": "http://localhost:3002"
+  },
+  "detailed_results": [
+    {
+      "test": "WhatsFlow Service Connectivity",
+      "success": true,
+      "message": "WhatsFlow Real accessible at http://localhost:8889",
+      "timestamp": "2025-09-12T18:09:35.197234",
+      "details": {
+        "status_code": 200,
+        "url": "http://localhost:8889"
+      }
+    },
+    {
+      "test": "Baileys Service Connectivity",
+      "success": true,
+      "message": "Baileys service accessible at http://localhost:3002",
+      "timestamp": "2025-09-12T18:09:35.201170",
+      "details": {
+        "status": "running",
+        "uptime": 766.74455211,
+        "url": "http://localhost:3002"
+      }
+    },
+    {
+      "test": "GET /api/campaigns",
+      "success": true,
+      "message": "Successfully retrieved 5 campaigns",
+      "timestamp": "2025-09-12T18:09:35.204087",
+      "details": {
+        "campaign_count": 5,
+        "campaign_names": [
+          "Campanha Teste",
+          "Campanha Teste",
+          "Campanha Teste",
+          "Campanha Teste",
+          "Test Campaign Debug"
+        ]
+      }
+    },
+    {
+      "test": "POST /api/campaigns",
+      "success": true,
+      "message": "Successfully created new campaign",
+      "timestamp": "2025-09-12T18:09:35.210547",
+      "details": {
+        "campaign_id": null,
+        "campaign_name": null
+      }
+    },
+    {
+      "test": "Dynamic URL Configuration",
+      "success": true,
+      "message": "URLs are using dynamic configuration (window.location.origin)",
+      "timestamp": "2025-09-12T18:09:35.213505",
+      "details": {
+        "has_whatsflow_dynamic_config": true,
+        "has_api_base_config": true
+      }
+    },
+    {
+      "test": "External IP Configuration",
+      "success": true,
+      "message": "Service is bound to 0.0.0.0:8889 (external interface)",
+      "timestamp": "2025-09-12T18:09:35.234315",
+      "details": {
+        "binding": "0.0.0.0:8889",
+        "accessible_externally": true
+      }
+    },
+    {
+      "test": "UPDATE Campaign",
+      "success": true,
+      "message": "Successfully updated campaign",
+      "timestamp": "2025-09-12T18:09:35.242996",
+      "details": {
+        "campaign_id": "720aee0d-6aaf-4888-aeb9-b066a5baee35"
+      }
+    },
+    {
+      "test": "DELETE Campaign",
+      "success": true,
+      "message": "Successfully deleted campaign",
+      "timestamp": "2025-09-12T18:09:35.248625",
+      "details": {
+        "campaign_id": "720aee0d-6aaf-4888-aeb9-b066a5baee35"
+      }
+    }
+  ]
+}

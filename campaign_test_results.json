@@ -1,0 +1,145 @@
+{
+  "summary": {
+    "total_tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "success_rate": 100.0,
+    "created_campaign_id": "7342f412-303c-4a7a-a1a3-8963e96f63ad",
+    "available_instances_count": 3
+  },
+  "test_results": [
+    {
+      "test": "Conectividade API Base",
+      "success": true,
+      "details": "API respondendo corretamente. Stats: {'contacts_count': 6, 'conversations_count': 6, 'messages_count': 0}",
+      "timestamp": "2025-09-12T17:33:05.209345",
+      "response_data": {
+        "contacts_count": 6,
+        "conversations_count": 6,
+        "messages_count": 0
+      }
+    },
+    {
+      "test": "GET /api/instances - Listar instâncias disponíveis",
+      "success": true,
+      "details": "Encontradas 3 instâncias disponíveis para seleção",
+      "timestamp": "2025-09-12T17:33:05.713168",
+      "response_data": {
+        "count": 3,
+        "instances": [
+          "Test Instance a95d4a79",
+          "Test Instance de0128c2",
+          "WhatsApp Principal"
+        ]
+      }
+    },
+    {
+      "test": "GET /api/campaigns - Listar campanhas (vazia inicialmente)",
+      "success": true,
+      "details": "Lista de campanhas retornada: 4 campanhas existentes",
+      "timestamp": "2025-09-12T17:33:06.216839",
+      "response_data": {
+        "count": 4
+      }
+    },
+    {
+      "test": "POST /api/campaigns - Criar nova campanha com instâncias",
+      "success": true,
+      "details": "Campanha criada com sucesso. ID: 7342f412-303c-4a7a-a1a3-8963e96f63ad. Instâncias: 3",
+      "timestamp": "2025-09-12T17:33:06.727410",
+      "response_data": {
+        "success": true,
+        "campaign_id": "7342f412-303c-4a7a-a1a3-8963e96f63ad",
+        "message": "Campanha criada com sucesso"
+      }
+    },
+    {
+      "test": "GET /api/campaigns/{id}/instances - Instâncias da campanha",
+      "success": true,
+      "details": "Instâncias da campanha retornadas: 3 instâncias",
+      "timestamp": "2025-09-12T17:33:07.230967",
+      "response_data": {
+        "count": 3,
+        "instances": [
+          "Test Instance a95d4a79",
+          "Test Instance de0128c2",
+          "WhatsApp Principal"
+        ]
+      }
+    },
+    {
+      "test": "GET /api/campaigns/{id}/groups - Grupos da campanha",
+      "success": true,
+      "details": "Grupos da campanha retornados: 0 grupos",
+      "timestamp": "2025-09-12T17:33:07.734538",
+      "response_data": {
+        "count": 0
+      }
+    },
+    {
+      "test": "POST /api/campaigns/{id}/groups - Adicionar grupos",
+      "success": true,
+      "details": "Grupos adicionados com sucesso: 2 grupos",
+      "timestamp": "2025-09-12T17:33:08.243780",
+      "response_data": {
+        "success": true,
+        "message": "2 grupos adicionados com sucesso"
+      }
+    },
+    {
+      "test": "GET /api/campaigns/{id}/scheduled-messages - Mensagens programadas",
+      "success": true,
+      "details": "Mensagens programadas retornadas: 0 mensagens",
+      "timestamp": "2025-09-12T17:33:08.747619",
+      "response_data": {
+        "count": 0
+      }
+    },
+    {
+      "test": "POST /api/scheduled-messages - Criar mensagem com campaign_id",
+      "success": true,
+      "details": "Mensagem programada criada com sucesso. Campaign ID mantido: 7342f412-303c-4a7a-a1a3-8963e96f63ad",
+      "timestamp": "2025-09-12T17:33:09.552100",
+      "response_data": {
+        "success": true,
+        "message_id": "4e176852-596c-404a-96cb-fc4f92559225",
+        "next_run": "2025-09-12T18:33:00-03:00",
+        "message": "Mensagem agendada com sucesso!"
+      }
+    },
+    {
+      "test": "Integração Campanhas-Sistema Existente",
+      "success": true,
+      "details": "Campanha integrada com sucesso. Nome: Campanha Teste, Instâncias: 1",
+      "timestamp": "2025-09-12T17:33:10.055450",
+      "response_data": {
+        "id": "7342f412-303c-4a7a-a1a3-8963e96f63ad",
+        "name": "Campanha Teste",
+        "description": "Teste do sistema de campanhas",
+        "status": "active",
+        "created_at": null,
+        "updated_at": "2025-09-12T17:33:06.718931+00:00",
+        "groups_count": "2025-09-12T17:33:06.718944+00:00",
+        "scheduled_count": 2,
+        "instances_count": 1
+      }
+    },
+    {
+      "test": "Estrutura do Banco de Dados",
+      "success": true,
+      "details": "Estrutura do banco validada. Campos obrigatórios presentes: ['id', 'name', 'description', 'status', 'created_at']",
+      "timestamp": "2025-09-12T17:33:10.558643",
+      "response_data": {
+        "campaign_fields": [
+          "id",
+          "name",
+          "description",
+          "status",
+          "instance_id",
+          "created_at",
+          "updated_at"
+        ]
+      }
+    }
+  ]
+}
